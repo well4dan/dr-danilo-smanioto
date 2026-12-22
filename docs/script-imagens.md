@@ -235,3 +235,40 @@ text, letters, numbers, watermark, logo, people, human face, oversaturated color
 4. Conferir o peso alvo de cada arquivo. Se passar, baixe a qualidade antes de baixar a resolucao.
 5. Salvar com o **nome exato** listado em cada item. O HTML ja aponta para esses nomes, entao sobrescrever o arquivo e tudo que precisa ser feito.
 6. Conferir cada `alt` no HTML depois da troca: se a imagem mudou de conteudo, o alt muda junto.
+
+
+---
+
+## Aditivo v2 — Novas Capas Editoriais (Blog e Áreas de Atuação)
+
+### BLOG-01 — Hérnia de disco e DDIV em cães
+- **Arquivo:** `public/img/blog-hernia-disco.webp` (+ `.avif` e `.jpg`)
+- **Proporção:** 16:10 · 1200×750 · ≤ 150 KB
+- **Uso:** Capa do artigo *"Hérnia de disco em cães: sinais iniciais e por que o tempo importa"*
+- **Alt text (pt-BR):** Cão dachshund apoiado nas patas dianteiras sobre tapete claro em ambiente tranquilo.
+
+```text
+Editorial veterinary photograph, 16:10 framing. A smooth-haired brown dachshund lies calmly on a light grey non-slip rug in a bright living room, soft bone grey wall in the background, subtle deep teal cushion far right. Large diffused window light from the left, gentle natural shadows. Full-frame camera, 85mm, f/2.2, shallow depth of field, sharp focus on the dog's alert eyes. True-to-life fur texture, very light film grain, calm clinical editorial mood.
+```
+
+### BLOG-02 — Convulsões e epilepsia em cães e gatos
+- **Arquivo:** `public/img/blog-convulsao-pets.webp` (+ `.avif` e `.jpg`)
+- **Proporção:** 16:10 · 1200×750 · ≤ 150 KB
+- **Uso:** Capa do artigo *"O que fazer e o que observar quando o pet tem uma convulsão"*
+- **Alt text (pt-BR):** Cão beagle descansando tranquilamente sobre manta clara com a mão do tutor apoiada por perto.
+
+```text
+Editorial veterinary photograph, 16:10 framing. A calm tricolor beagle rests on its side on a soft cool grey blanket in a quiet room, a person's hand resting gently nearby to reassure it (only hand and forearm visible, no face). Soft diffused afternoon window light, bone grey tones, subtle deep teal accent in the background. Full-frame 50mm, f/2.0, shallow depth of field, natural fur and fabric texture, light film grain.
+```
+
+### BLOG-03 — Neurologia felina
+- **Arquivo:** `public/img/blog-neurologia-felina.webp` (+ `.avif` e `.jpg`)
+- **Proporção:** 16:10 · 1200×750 · ≤ 150 KB
+- **Uso:** Capa do artigo *"Neurologia felina: sinais sutis de dor e alteração neurológica em gatos"*
+- **Alt text (pt-BR):** Gato doméstico sentado em frente ao sofá em sala iluminada por luz natural.
+
+```text
+Editorial veterinary photograph, 16:10 framing. A calm domestic orange-and-white short-haired cat sits on a light grey floor looking thoughtfully up at a minimalist grey sofa, quiet bone grey wall behind. Soft natural window light from the side, gentle shadows. Full-frame 85mm, f/2.0, crisp focus on eyes and whiskers, realistic fur texture, subtle film grain, peaceful observational mood.
+```
+
+> **Lembrete sobre a foto oficial do Dr. Danilo (`IMG-05`):** Substituir `public/img/danilo-sobre.jpg/.webp/.avif` pela fotografia original de alta resolução do Dr. Danilo assim que recebida, garantindo o bordado do jaleco legível e enquadramento cintura-acima (4:5).
