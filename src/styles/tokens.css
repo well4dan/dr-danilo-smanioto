@@ -1,0 +1,105 @@
+/* tokens.css
+   Sistema de design compartilhado (Site Público + Painel /admin).
+   Direção: high-end-visual-design, arquétipo Soft Structuralism.
+   Tema claro travado: nenhuma seção inverte. O rodapé escuro fecha o documento. */
+
+:root {
+  /* ---------- Cor ----------
+     Um acento só, teal profundo, usado do cabeçalho ao rodapé. */
+  --surface-0: #F2F3F2;        /* fundo da página, bone frio */
+  --surface-1: #FFFFFF;        /* cards flutuantes */
+  --surface-2: #E6E9E7;        /* blocos com tinta leve */
+  --surface-3: #DBE0DD;        /* hairline forte, trilhos */
+  --surface-elevated: #FAFBFB; /* superfícies elevadas no painel editorial */
+
+  --ink-950: #0B1013;          /* rodapé */
+  --ink-900: #10161A;          /* títulos, 16:1 sobre surface-0 */
+  --ink-600: #414B49;          /* corpo, 8,1:1 sobre surface-0 */
+  --ink-400: #55605C;          /* legendas, ≥ 5,5:1 sobre surface-0 e AA em surface-2 */
+
+  --accent-700: #11574F;       /* botão primário, links, números. Branco sobre ele: 8,4:1 */
+  --accent-500: #13665C;       /* hover corrigido: ≥ 5,1:1 mesmo sobre surface-2 (#E6E9E7) */
+  --accent-300: #6FC2B4;       /* links sobre fundo escuro, 9,2:1 sobre ink-950 */
+  --accent-050: #E3EEEB;       /* tinta de apoio */
+
+  /* Status semânticos (exclusivos para badges/alertas do /admin e avisos clínicos) */
+  --status-success-bg: #E3EEEB;
+  --status-success-ink: #0F4B44;
+  --status-warn-bg: #F6EFE2;
+  --status-warn-ink: #6B4A14;
+  --status-danger-bg: #F8E7E7;
+  --status-danger-ink: #7F2323;
+  --status-info-bg: #E7EEF2;
+  --status-info-ink: #1F4356;
+
+  --line: color-mix(in oklab, var(--ink-900) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink-900) 18%, transparent);
+  --line-dark: color-mix(in oklab, #FFFFFF 14%, transparent);
+
+  /* ---------- Tipografia ----------
+     next/font/local injeta --font-clash-display e --font-geist no <html>. */
+  --font-display: var(--font-clash-display), "Clash Display", system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Hierarquia clara em 360px: H1 (~38px) vs H2 (~26px). */
+  --fs-display: clamp(2.35rem, 6.2vw, 5rem);
+  --fs-h2: clamp(1.65rem, 1.05rem + 2.5vw, 3.1rem);
+  --fs-h3: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --fs-lead: clamp(1.03125rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-body: 1.03125rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+
+  --lh-display: 1.02;
+  --lh-tight: 1.14;
+  --lh-body: 1.62;
+
+  --tracking-display: -0.025em;
+  --tracking-label: 0.14em;
+
+  /* ---------- Espaço ---------- */
+  --sp-1: 0.5rem;
+  --sp-2: 0.75rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2rem;
+  --sp-6: 2.5rem;
+  --sp-7: 3.5rem;
+  --sp-8: 5rem;
+  --sp-9: 7rem;
+
+  --section-y: clamp(4.25rem, 8vw, 8.5rem);
+  --gutter: clamp(1rem, 4vw, 2.75rem);
+  --container: 78rem;
+  --measure: 65ch;
+
+  /* ---------- Forma ---------- */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --bezel: 6px;
+
+  /* ---------- Profundidade ---------- */
+  --shadow-soft: 0 24px 60px -32px rgba(11, 16, 19, 0.18);
+  --shadow-lift: 0 40px 90px -40px rgba(11, 16, 19, 0.26);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-inset-dark: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 380ms;
+  --dur-slow: 760ms;
+
+  /* ---------- Camadas (z-index sistêmico) ----------
+     Header (50) permanece SEMPRE acima do overlay do menu mobile (40)
+     para que o botão X nunca fique escondido atrás do menu. */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-header: 50;
+  --z-modal: 60;
+  --z-grain: 70;
+}

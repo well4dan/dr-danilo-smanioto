@@ -1,0 +1,266 @@
+/* admin.css - UI de produto do painel editorial (/admin), compartilhando tokens do site */
+
+.admin-shell {
+  min-height: 100dvh;
+  background: var(--surface-0);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.admin-topbar {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.admin-topbar__left,
+.admin-topbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-nav a {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink-600);
+  text-decoration: none;
+}
+
+.admin-nav a:hover,
+.admin-nav a[aria-current="page"] {
+  background: var(--accent-050);
+  color: var(--accent-700);
+}
+
+.admin-main {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem) var(--gutter) 4rem;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.admin-header h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.admin-stats {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+@media (min-width: 40rem) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 62rem) {
+  .admin-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.stat-card {
+  padding: var(--sp-4);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stat-card__label {
+  font-size: var(--fs-xs);
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-table-wrap {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 42rem;
+  font-size: var(--fs-sm);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  background: var(--surface-elevated);
+}
+
+.admin-table td.admin-table__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Formulários (label acima do input, erro abaixo) */
+.admin-card {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-login-wrap {
+  max-width: 28rem;
+  margin: clamp(2rem, 8vh, 5rem) auto;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.form-grid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.form-row-2 {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 48rem) {
+  .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  color: var(--ink-900);
+  font-size: var(--fs-sm);
+}
+
+.field textarea {
+  min-height: 16rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent-700);
+  outline-offset: 1px;
+  border-color: var(--accent-700);
+}
+
+.field__hint {
+  font-size: var(--fs-xs);
+  color: var(--ink-400);
+}
+
+.field__error {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--status-danger-ink);
+}
+
+.editor-layout {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 66rem) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.editor-toolbar button {
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elevated);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.editor-toolbar button:hover {
+  border-color: var(--accent-700);
+  color: var(--accent-700);
+}
+
+.editor-preview {
+  padding: var(--sp-4);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  max-height: 46rem;
+  overflow-y: auto;
+}
