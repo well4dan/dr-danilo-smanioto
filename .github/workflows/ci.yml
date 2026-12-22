@@ -1,0 +1,58 @@
+name: CI — Qualidade e Segurança
+
+on:
+  push:
+    branches: [main, feat/producao-v2]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Testes, Auditoria e Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências (lockfile congelado)
+        run: npm ci
+
+      - name: Lint (zero warnings)
+        run: npm run lint
+
+      - name: Typecheck (TypeScript strict)
+        run: npm run typecheck
+
+      - name: Testes unitários e de segurança
+        run: npm run test
+
+      - name: Auditoria de dependências (produção)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Scan rápido de segredos
+        run: |
+          if grep -rnE "sk_live_|sk_test_|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}" src/ public/ supabase/ 2>/dev/null; then
+            echo "::error::Possível segredo encontrado no repositório!"
+            exit 1
+          fi
+          if git ls-files | grep -E "^\.env($|\.)" | grep -v "^\.env\.example$"; then
+            echo "::error::Arquivo .env versionado no Git!"
+            exit 1
+          fi
+
+      - name: Build de produção
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://danilosmaniotovet.com.br

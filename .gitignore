@@ -1,3 +1,34 @@
+# Dependências e builds
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Logs e cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 __pycache__/
 *.py[cod]
+
+# Sistema operacional e editor
 .DS_Store
+Thumbs.db
+.claude/
+.vscode/
+.idea/
